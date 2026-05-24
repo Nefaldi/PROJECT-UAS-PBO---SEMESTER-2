@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Warung Makan Tradisional Palu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="loginContainer" class="card login-box">
+        <h2>Login Sistem Warung Palu</h2>
+        
+        <div style="margin-bottom: 12px;">
+            <label for="loginRole">Masuk Sebagai:</label>
+            <select id="loginRole" onchange="toggleLoginFields()" style="width: 100%; box-sizing: border-box;">
+                <option value="pelanggan">Pelanggan (Gunakan Nama Anda)</option>
+                <option value="kasir">Kasir (Staf / Admin)</option>
+            </select>
+        </div>
+
+        <div id="usernameField" style="margin-bottom: 12px;">
+            <label id="labelUser" for="username">Nama / Username:</label>
+            <input type="text" id="username" placeholder="Masukkan nama Anda" style="width: 100%; box-sizing: border-box;">
+        </div>
+
+        <div id="passwordField" style="margin-bottom: 20px; display: none;">
+            <label for="password">Password Kasir:</label>
+            <input type="password" id="password" placeholder="Masukkan password kasir" style="width: 100%; box-sizing: border-box;">
+        </div>
+
+        <button onclick="prosesLogin()" style="width: 100%;">Masuk ke Sistem</button>
+        
+        <div id="loginError" style="color: #e74c3c; margin-top: 10px; font-size: 13px; text-align: center; display: none;">
+            Kredensial login salah!
+        </div>
+    </div>
+
+    <div id="appContainer" style="display: none;">
+        <header>
+            <h1>WARUNG MAKAN TRADISIONAL PALU</h1>
+            <p>Sistem Kasir OOP JavaScript</p>
+            <div style="margin-top: 10px; font-size: 14px; opacity: 0.9;">
+                Login Sebagai: <strong id="namaUserAktif"></strong> (<span id="roleUserAktif"></span>) | 
+                <a href="#" onclick="prosesLogout()" style="color: #fff; margin-left: 10px;">[ Keluar ]</a>
+            </div>
+        </header>
+
+        <div class="user-section" id="crmSection">
+            <div><strong>Pelanggan:</strong> <span id="displayNamaPelanggan"></span></div>
+            <div style="margin-left: auto;">
+                <strong>Poin Anda:</strong> <span id="displayPoin">0</span> poin
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <div>
+                <div class="card">
+                    <h2>Daftar Menu</h2>
+                    <div class="menu-grid" id="menuContainer"></div>
+                </div>
+                <div class="card" id="riwayatCard" style="display: none;">
+                    <h2>Riwayat Transaksi (Otoritas Kasir)</h2>
+                    <div id="riwayatContainer">Belum ada transaksi.</div>
+                </div>
+            </div>
+            <div id="sideWorkspace">
+                <div class="card">
+                    <h2>Keranjang Belanja</h2>
+                    <div id="keranjangContainer">Keranjang kosong.</div>
+                    
+                    <div id="cartActionSection" style="display: none; margin-top: 15px;">
+                        <div id="poinOffer" style="margin-bottom: 10px; color: var(--accent);"></div>
+                        <div style="margin-bottom: 10px;">
+                            <label for="selectMetode">Metode Bayar:</label>
+                            <select id="selectMetode">
+                                <option value="1">Tunai (No Pajak Tambahan)</option>
+                                <option value="2">QRIS (Biaya +0.7%)</option>
+                                <option value="3">Debit (Biaya +0.5%)</option>
+                            </select>
+                        </div>
+                        <button onclick="checkout()" style="width: 100%;">Proses Checkout</button>
+                    </div>
+                </div>
+                
+                <div id="strukContainer"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
